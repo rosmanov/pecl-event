@@ -29,7 +29,8 @@ try {
 }
 
 echo "event/RuntimeException\n";
-$stream = fopen('php://stdout', 'w');
+// Socket: always writable and watchable by every libevent backend (unlike files/stdio on Windows)
+list($stream, $_) = stream_socket_pair(STREAM_PF_INET, STREAM_SOCK_STREAM, STREAM_IPPROTO_IP);
 stream_set_blocking($stream, false);
 $event = new $eventClass($base, $stream, Event::WRITE|Event::PERSIST, function () use ($base) {
     static $counter = 0;
@@ -46,7 +47,8 @@ try {
 }
 
 echo "event/exit\n";
-$stream = fopen('php://stdout', 'w');
+// Socket: always writable and watchable by every libevent backend (unlike files/stdio on Windows)
+list($stream, $_) = stream_socket_pair(STREAM_PF_INET, STREAM_SOCK_STREAM, STREAM_IPPROTO_IP);
 stream_set_blocking($stream, false);
 $event = new $eventClass($base, $stream, Event::WRITE|Event::PERSIST, function () use ($base) {
     static $counter = 0;
