@@ -3,7 +3,7 @@ Check for issue #69 - handling event callback call failure in PHP 8.2.0 and abov
 --SKIPIF--
 <?php
 // We have a test file dedecated to PHP 8.2.0.
-if (PHP_VERSION_ID < 802000) {
+if (PHP_VERSION_ID < 80200) {
 	die("skip only for PHP version 8.2.0 and above");
 }
 ?>
@@ -68,12 +68,12 @@ try {
 ?>
 --EXPECTF--
 timer/RuntimeException
+
+Warning: EventBase::loop(): Breaking the loop due to exception RuntimeException in %s on line %d
 Caught RuntimeException: Timer
 event/RuntimeException
 
-Warning: EventBase::loop(): Breaking the loop due to exception%a
+Warning: EventBase::loop(): Breaking the loop due to exception RuntimeException in %s on line %d
 Caught RuntimeException: Stream watcher
 event/exit
 exit()
-
-Warning: EventBase::loop(): Breaking the loop due to exception%a
