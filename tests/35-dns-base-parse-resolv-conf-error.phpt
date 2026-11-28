@@ -29,4 +29,4 @@ if (!empty($tmpFilename)) {
 ?>
 --EXPECTF--
 
-Warning: EventDnsBase::parseResolvConf(): Failed to open file in %s/35-dns-base-parse-resolv-conf-error.php on line %d
+Warning: EventDnsBase::parseResolvConf(): Failed to open file in %s%e35-dns-base-parse-resolv-conf-error.php on line %d

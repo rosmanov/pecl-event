@@ -31,11 +31,11 @@ $bev->free();
 ?>
 --EXPECTF--
 
-Warning: EventBase::dispatch(): Breaking the loop due to exception RuntimeException in %s/33-bevent-event-cb-exception.php on line %d
+Warning: EventBase::dispatch(): Breaking the loop due to exception RuntimeException in %s%e33-bevent-event-cb-exception.php on line %d
 
-Fatal error: Uncaught RuntimeException: from event callback in %s/33-bevent-event-cb-exception.php:%d
+Fatal error: Uncaught RuntimeException: from event callback in %s%e33-bevent-event-cb-exception.php:%d
 Stack trace:
 #0 [internal function]: {closure}(Object(EventBufferEvent), %d, NULL)
-#1 %s/33-bevent-event-cb-exception.php(%d): EventBase->dispatch()
+#1 %s%e33-bevent-event-cb-exception.php(%d): EventBase->dispatch()
 #2 {main}
-%wthrown in %s/33-bevent-event-cb-exception.php on line %d
+%wthrown in %s%e33-bevent-event-cb-exception.php on line %d

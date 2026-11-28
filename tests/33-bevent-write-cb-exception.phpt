@@ -30,11 +30,11 @@ $base->loop();
 ?>
 --EXPECTF--
 
-Warning: EventBase::loop(): Breaking the loop due to exception RuntimeException in %s/33-bevent-write-cb-exception.php on line %d
+Warning: EventBase::loop(): Breaking the loop due to exception RuntimeException in %s%e33-bevent-write-cb-exception.php on line %d
 
-Fatal error: Uncaught RuntimeException: from EventBufferEvent callback in %s/33-bevent-write-cb-exception.php:%d
+Fatal error: Uncaught RuntimeException: from EventBufferEvent callback in %s%e33-bevent-write-cb-exception.php:%d
 Stack trace:
 #0 [internal function]: {closur%s}(Object(EventBufferEvent), NULL)
-#1 %s/33-bevent-write-cb-exception.php(%d): %SEventBase->loop()
+#1 %s%e33-bevent-write-cb-exception.php(%d): %SEventBase->loop()
 #2 {main}
-%wthrown in %s/33-bevent-write-cb-exception.php on line %d
+%wthrown in %s%e33-bevent-write-cb-exception.php on line %d

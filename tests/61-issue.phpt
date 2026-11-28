@@ -22,9 +22,9 @@ $base->loop();
 --EXPECTF--
 Warning: EventBase::loop(): Breaking the loop due to exception Exception in %s on line %d
 
-Fatal error: Uncaught Exception: issue61 in %s/61-issue.php:%d
+Fatal error: Uncaught Exception: issue61 in %s%e61-issue.php:%d
 Stack trace:
 #0 [internal function]: {closur%s}(-1, 1, NULL)
-#1 %s/61-issue.php(%d): %SEventBase->loop()
+#1 %s%e61-issue.php(%d): %SEventBase->loop()
 #2 {main}
-  thrown in %s/61-issue.php on line %d
+  thrown in %s%e61-issue.php on line %d

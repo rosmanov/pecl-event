@@ -20,9 +20,9 @@ $e->addTimer(0);
 $base->loop();
 ?>
 --EXPECTF--
-Fatal error: Uncaught Exception: issue61 in %s/61-issue_php_pre_8_2_0.php:%d
+Fatal error: Uncaught Exception: issue61 in %s%e61-issue_php_pre_8_2_0.php:%d
 Stack trace:
 #0 [internal function]: {closure}(-1, 1, NULL)
-#1 %s/61-issue_php_pre_8_2_0.php(%d): %SEventBase->loop()
+#1 %s%e61-issue_php_pre_8_2_0.php(%d): %SEventBase->loop()
 #2 {main}
-  thrown in %s/61-issue_php_pre_8_2_0.php on line %d
+  thrown in %s%e61-issue_php_pre_8_2_0.php on line %d
