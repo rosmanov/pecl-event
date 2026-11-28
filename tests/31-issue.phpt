@@ -1,5 +1,10 @@
 --TEST--
 Check for issue #31
+--SKIPIF--
+<?php
+// libevent on Windows can only watch sockets, not stdio streams
+if (substr(PHP_OS, 0, 3) == "WIN") die("skip Not for Windows");
+?>
 --FILE--
 <?php
 $eventBaseClass = EVENT_NS . '\\EventBase';
