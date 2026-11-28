@@ -2,31 +2,39 @@
 Check for EventListener error behaviour
 --SKIPIF--
 <?php
-if (!class_exists("EventListener")) die("skip Event extra functions are disabled");
-if ( substr(PHP_OS, 0, 3) != "WIN" ) die('skip Run only on Windows');
+if (!class_exists(EVENT_NS . "\\EventListener")) die("skip Event extra functions are disabled");
+if (substr(PHP_OS, 0, 3) != "WIN") die('skip Run only on Windows');
+if (version_compare(PHP_VERSION, '7.0.0') < 0) die('skip PHP 7+ only (exceptions)');
 ?>
 --FILE--
 <?php
 $eventBaseClass = EVENT_NS . '\\EventBase';
-$eventUtilClass = EVENT_NS . '\\EventUtil';
+$eventListenerClass = EVENT_NS . '\\EventListener';
 
 $base = new $eventBaseClass();
 
 $sock_paths = array (
-	sys_get_temp_dir() . DIRECTORY_SEPARATOR . mt_rand().".sock"      => FALSE,
+	sys_get_temp_dir() . DIRECTORY_SEPARATOR . mt_rand() . ".sock" => FALSE,
+	"127.0.0.1:0"                                                 => TRUE,
 );
 
 foreach ($sock_paths as $path => $expect) {
-	$listener = @new EventListener($base, function() {}, NULL, 0, -1, $path);
-	if (file_exists($path)) unlink($path);
+	$res = true;
 
-	var_dump(is_null($listener) != $expect);
+	try {
+		$listener = @new $eventListenerClass($base, function() {}, NULL, 0, -1, $path);
+		$listener->free();
+	} catch (Exception $e) {
+		$res = false;
+	}
+
+	if (file_exists($path)) {
+		unlink($path);
+	}
+
+	var_dump($expect == $res);
 }
-
-$l = new EventListener(new $eventBaseClass(), function() {}, NULL, $eventUtilClass::AF_UNIX, 0, 'unix:/tmp/1.sock');
-
 ?>
---EXPECTF--
+--EXPECT--
 bool(true)
-
-Fatal error: %SEventListener::__construct(): %SEventBase must be passed by reference in %s on line %d
+bool(true)
